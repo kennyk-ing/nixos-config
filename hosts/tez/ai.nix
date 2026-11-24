@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, ... }:
+{ pkgs-unstable, ... }:
 
 {
   mySystem.services.local-agent = {
@@ -22,7 +22,7 @@
 
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-rocm;
+    package = pkgs-unstable.ollama-rocm;
 
     host = "127.0.0.1";
     port = 11434;
