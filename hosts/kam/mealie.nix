@@ -1,12 +1,8 @@
-{
-  pkgs-unstable,
-  ...
-}:
+{ ... }:
 
 {
   services.mealie = {
     enable = true;
-    package = pkgs-unstable.mealie;
 
     listenAddress = "10.0.100.10";
     port = 9000;
