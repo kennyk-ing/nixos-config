@@ -10,8 +10,6 @@
   networking.hostName = "earl";
   time.timeZone = "America/Los_Angeles";
 
-  boot.initrd.systemd.enable = true;
-
   mySystem = {
     apps = {
       browsers.enable = true;

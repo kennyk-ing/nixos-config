@@ -11,8 +11,5 @@ in
   config = lib.mkIf cfg.enable {
     # Compatibility for project-local binaries from npm, etc.
     programs.nix-ld.enable = true;
-
-    # Development container runtime.
-    mySystem.services.podman.enable = true;
   };
 }

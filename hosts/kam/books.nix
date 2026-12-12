@@ -36,9 +36,10 @@
 
   services.kavita = {
     enable = true;
-    tokenKeyFile = config.age.secrets."kavita-token".path;
+    credentials.token_key = config.age.secrets."kavita-token".path;
 
     settings = {
+      TokenKey = "@token_key#";
       IpAddresses = "0.0.0.0";
       Port = 5000;
       KnownProxies = [ "10.0.10.2" ];

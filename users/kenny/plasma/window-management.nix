@@ -1,7 +1,7 @@
 {
   lib,
   osConfig,
-  pkgs-unstable,
+  pkgs,
   ...
 }:
 let
@@ -10,7 +10,7 @@ in
 {
   config = lib.mkIf osConfig.mySystem.desktop.plasma.enable {
     home.packages = [
-      pkgs-unstable.kdePackages.karousel
+      pkgs.kdePackages.karousel
     ];
 
     programs.plasma = {

@@ -25,8 +25,6 @@ lib.mkIf osConfig.mySystem.apps.emacs.enable {
 
     file.".aspell.conf".text = ''
       master en_US
-      extra-dicts en-computers.rws
-      add-extra-dicts en_US-science.rws
       add-extra-dicts en-medical.rws
     '';
   };

@@ -64,14 +64,6 @@ in
       }
 
       (lib.mkIf cfg.measured-boot.enable {
-        assertions = [
-          {
-            # Measured boot needs the systemd initrd.
-            assertion = config.boot.initrd.systemd.enable;
-            message = "Lanzaboote measured boot requires the systemd initrd.";
-          }
-        ];
-
         boot.lanzaboote.measuredBoot = {
           enable = true;
 

@@ -1,11 +1,11 @@
-{ config, pkgs-unstable, ... }:
+{ config, pkgs, ... }:
 
 {
   age.secrets."searxng-env".file = ../../secrets/searxng-env.age;
 
   services.searx = {
     enable = true;
-    package = pkgs-unstable.searxng;
+    package = pkgs.searxng;
     environmentFile = config.age.secrets."searxng-env".path;
 
     settings = {

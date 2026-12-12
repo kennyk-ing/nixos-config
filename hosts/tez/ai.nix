@@ -1,4 +1,4 @@
-{ pkgs-unstable, ... }:
+{ pkgs, ... }:
 
 {
   mySystem.services.local-agent = {
@@ -22,7 +22,7 @@
 
   services.ollama = {
     enable = true;
-    package = pkgs-unstable.ollama-rocm;
+    package = pkgs.ollama-rocm;
 
     host = "127.0.0.1";
     port = 11434;
@@ -75,7 +75,7 @@
       };
 
       serviceConfig = {
-        ExecStart = "${pkgs-unstable.mcp-searxng}/bin/mcp-searxng";
+        ExecStart = "${pkgs.mcp-searxng}/bin/mcp-searxng";
         Restart = "on-failure";
         RestartSec = "5s";
 

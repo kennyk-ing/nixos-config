@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 
@@ -91,7 +90,7 @@ let
 
     exec ${pkgs.systemd}/bin/systemd-run \
       "''${args[@]}" \
-      ${pkgs-unstable.codex}/bin/codex "$@"
+      ${pkgs.codex}/bin/codex "$@"
   '';
 in
 {
