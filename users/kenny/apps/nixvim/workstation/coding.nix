@@ -61,6 +61,20 @@ in
       enable = true;
       package = pkgs.vtsls;
       packageFallback = true;
+
+      config.settings = {
+        vtsls.autoUseWorkspaceTsdk = true;
+
+        typescript = {
+          suggest.autoImports = true;
+          preferences.includePackageJsonAutoImports = "on";
+        };
+
+        javascript = {
+          suggest.autoImports = true;
+          preferences.includePackageJsonAutoImports = "on";
+        };
+      };
     };
 
     eslint = {
