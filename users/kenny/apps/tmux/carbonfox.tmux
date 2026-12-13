@@ -32,6 +32,8 @@ setw -g window-status-style \
 setw -g window-status-format \
   "#[fg=#0c0c0c,bg=#0c0c0c]#[default] #{window_index}  #{window_name} #{window_flags} #[fg=#0c0c0c,bg=#0c0c0c]"
 
+setw -g window-status-current-style "none"
+
 setw -g window-status-current-format \
   "#[fg=#0c0c0c,bg=#b6b8bb]#[fg=#0c0c0c,bg=#b6b8bb,bold] #{window_index}  #{window_name} #{window_flags} #[fg=#b6b8bb,bg=#0c0c0c,nobold]"
 

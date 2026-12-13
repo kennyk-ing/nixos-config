@@ -2,7 +2,6 @@
   imports = [
     ./core.nix
     ./keymaps.nix
-    ./plugin-keymaps.nix
     ./treesitter.nix
 
     ./coding.nix

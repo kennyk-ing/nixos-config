@@ -155,100 +155,35 @@ in
 
     which-key = {
       enable = true;
+      settings.preset = "helix";
+    };
+
+    noice = {
+      enable = true;
+
       settings = {
-        preset = "helix";
-        spec = [
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>b" ]
-            // {
-              group = "buffers";
-            }
-          )
+        lsp.hover.silent = true;
 
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>c" ]
-            // {
-              group = "code";
-            }
-          )
+        presets = {
+          bottom_search = true;
+          command_palette = true;
+          long_message_to_split = true;
+          lsp_doc_border = true;
+        };
 
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>f" ]
-            // {
-              group = "file/find";
-            }
-          )
+        views.hover = {
+          size = {
+            max_width = 140;
+            max_height = 35;
+          };
 
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>g" ]
-            // {
-              group = "git";
-            }
-          )
+          scrollbar = true;
 
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "gs" ]
-            // {
-              group = "surround";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>q" ]
-            // {
-              group = "quit/session";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>s" ]
-            // {
-              group = "search";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>u" ]
-            // {
-              group = "UI";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>w" ]
-            // {
-              group = "windows";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "<leader>x" ]
-            // {
-              group = "problems/lists";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "[" ]
-            // {
-              group = "previous";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "]" ]
-            // {
-              group = "next";
-            }
-          )
-
-          (
-            lib.nixvim.listToUnkeyedAttrs [ "g" ]
-            // {
-              group = "goto";
-            }
-          )
-        ];
+          win_options = {
+            wrap = true;
+            linebreak = true;
+          };
+        };
       };
     };
   };

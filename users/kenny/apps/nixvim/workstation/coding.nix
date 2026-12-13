@@ -3,7 +3,7 @@
 let
   # Prefer Biome when both are configured.
   webFormatters = {
-    __unkeyed-1 = "biome";
+    __unkeyed-1 = "biome-check";
     __unkeyed-2 = "prettier";
     stop_after_first = true;
   };
@@ -18,7 +18,7 @@ in
 
     conform-nvim.settings = {
       formatters = {
-        biome.require_cwd = true;
+        biome-check.require_cwd = true;
         prettier.require_cwd = true;
       };
 
@@ -68,13 +68,27 @@ in
         typescript = {
           suggest.autoImports = true;
           preferences.includePackageJsonAutoImports = "on";
+
+          inlayHints = {
+            parameterNames.enabled = "literals";
+            parameterTypes.enabled = true;
+            variableTypes.enabled = true;
+            functionLikeReturnTypes.enabled = true;
+          };
         };
 
         javascript = {
           suggest.autoImports = true;
           preferences.includePackageJsonAutoImports = "on";
         };
+
+        "js/ts".hover.maximumLength = 10000;
       };
+    };
+
+    tailwindcss = {
+      enable = true;
+      packageFallback = true;
     };
 
     eslint = {

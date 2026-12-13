@@ -26,6 +26,10 @@
       lazygit = {
         configure = true;
       };
+
+      terminal = {
+        win.position = "float";
+      };
     };
   };
 }

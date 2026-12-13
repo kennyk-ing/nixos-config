@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   extraPackages = with pkgs; [
@@ -23,6 +23,13 @@
           documentation = {
             auto_show = true;
             auto_show_delay_ms = 500;
+
+            window = {
+              max_width = 120;
+              max_height = 30;
+              scrollbar = true;
+              border = "rounded";
+            };
           };
         };
 
@@ -45,21 +52,36 @@
           toml = [ "taplo" ];
         };
 
-        format_on_save = {
-          timeout_ms = 1000;
-          lsp_format = "fallback";
-        };
+        format_on_save = lib.nixvim.mkRaw ''
+          function(bufnr)
+            if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+              return
+            end
+
+            return {
+              timeout_ms = 1000,
+              lsp_format = "fallback",
+            }
+          end
+        '';
 
         notify_no_formatters = false;
       };
     };
   };
 
-  # Configure nixd, but obtain the executable from PATH.
-  # The nixos-config dev shell already provides it.
-  lsp.servers.nixd = {
-    enable = true;
-    package = null;
+  lsp = {
+    documentColor = {
+      enable = true;
+      settings.style = "virtual";
+    };
+
+    # Configure nixd, but obtain the executable from PATH.
+    # The nixos-config dev shell already provides it.
+    servers.nixd = {
+      enable = true;
+      package = null;
+    };
   };
 
   diagnostic.settings = {

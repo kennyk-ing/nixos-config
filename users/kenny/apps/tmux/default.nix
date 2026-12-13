@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   programs.tmux = {
@@ -23,6 +23,26 @@
     customPaneNavigationAndResize = true;
     resizeAmount = 2;
 
+    # Plugins
+    plugins = with pkgs.tmuxPlugins; [
+      {
+        plugin = resurrect;
+        extraConfig = ''
+          set -g @resurrect-capture-pane-contents 'on'
+        '';
+      }
+      {
+        plugin = continuum;
+        extraConfig = ''
+          # Setting this here to avoid conflict
+          ${builtins.readFile ./carbonfox.tmux}
+
+          set -g @continuum-restore 'on'
+          set -g @continuum-save-interval '5'
+        '';
+      }
+    ];
+
     extraConfig = ''
       # Close numbering gaps when windows are removed.
       set -g renumber-windows on
@@ -42,8 +62,6 @@
 
       bind -N "Split pane top/bottom" '-' \
         split-window -v -c "#{pane_current_path}"
-
-      ${builtins.readFile ./carbonfox.tmux}
     '';
   };
 }
