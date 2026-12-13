@@ -54,6 +54,9 @@ in
     cssls = {
       enable = true;
       packageFallback = true;
+
+      # Allow framework-specific at-rules, such as Tailwind directives.
+      config.settings.css.lint.unknownAtRules = "ignore";
     };
 
     # JavaScript / TypeScript
