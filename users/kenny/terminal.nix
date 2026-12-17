@@ -30,6 +30,10 @@
                 background = "#000000";
                 background_opacity = 0.90;
               };
+
+              keybindings = {
+                "ctrl+shift+c" = "copy_selection_or_last_command_output";
+              };
             };
           };
           xdg.terminal-exec = {
